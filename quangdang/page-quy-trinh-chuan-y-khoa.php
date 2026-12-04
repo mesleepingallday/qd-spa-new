@@ -44,6 +44,19 @@ while ( have_posts() ) :
 		)
 	);
 
+	// Real photos per step (index → [asset key, alt]); qd_about_photo() hides a step's photo while it is a placeholder.
+	$qd_step_photos = apply_filters(
+		'qd_about_process_photos',
+		array(
+			1 => array( array( 'process/soi-da', 'Bác sĩ đọc kết quả soi da trên máy phân tích cùng khách hàng' ) ),
+			3 => array(
+				array( 'process/chuan-bi', 'Khách được che mắt bằng gạc, bác sĩ chuẩn bị vùng da trước khi điều trị' ),
+				array( 'process/dieu-tri', 'Bác sĩ điều trị bằng đầu laser trên da mặt, mắt khách được che bảo vệ' ),
+			),
+			4 => array( array( 'process/cham-soc', 'Giường điều trị với đèn soi phóng đại, bác sĩ chuẩn bị chăm sóc da' ) ),
+		)
+	);
+
 	// Standards: [heading, icon, items]
 	$qd_standards = apply_filters(
 		'qd_about_standards',
@@ -102,6 +115,15 @@ while ( have_posts() ) :
 												<li><?php qd_the_icon( 'check', array( 'size' => 16 ) ); ?><?php echo esc_html( $qd_get ); ?></li>
 											<?php endforeach; ?>
 										</ul>
+									<?php endif; ?>
+									<?php
+									$qd_figs = '';
+									foreach ( $qd_step_photos[ $qd_i ] ?? array() as list( $qd_key, $qd_alt ) ) {
+										$qd_figs .= qd_about_photo( $qd_key, $qd_alt, '4-3', array( 'loading' => 'lazy', 'sizes' => '(min-width: 640px) 320px, 100vw' ) );
+									}
+									if ( $qd_figs ) :
+										?>
+										<figure class="process-steps__media"><?php echo $qd_figs; // phpcs:ignore WordPress.Security.EscapeOutput ?></figure>
 									<?php endif; ?>
 								</div>
 							</li>
