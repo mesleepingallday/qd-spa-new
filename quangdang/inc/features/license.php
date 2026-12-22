@@ -37,6 +37,32 @@ add_filter(
 );
 
 /**
+ * Once after deploy: drop the address, hours and licence number saved earlier in the Customizer, so the
+ * site shows the licensed values from qd_clinic_fields(). Later edits in the Customizer win as usual.
+ * The previous values stay in the option qd_licensed_info_v1.
+ */
+add_action(
+	'init',
+	function () {
+		if ( false !== get_option( 'qd_licensed_info_v1' ) ) {
+			return;
+		}
+		$old = array();
+		foreach ( array( 'address', 'address_short', 'hours', 'license' ) as $key ) {
+			$old[ $key ] = get_theme_mod( 'qd_' . $key, null );
+		}
+		// add_option() fails when another request got here first, so this runs once.
+		if ( ! add_option( 'qd_licensed_info_v1', $old ) ) {
+			return;
+		}
+		foreach ( array_keys( $old ) as $key ) {
+			remove_theme_mod( 'qd_' . $key );
+		}
+		do_action( 'litespeed_purge_all' ); // Cached pages still show the old values.
+	}
+);
+
+/**
  * Schema.org Certification for the clinic node, or null without a number.
  */
 function qd_schema_license() {
