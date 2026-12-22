@@ -16,9 +16,9 @@ $qd_fb    = qd_clinic( 'facebook' );
 
 // Sample copy: confirm with the clinic before launch.
 $qd_tips = array(
-	array( 'building-2', 'Đi vào TTTM Đức Tài – Tâm Đạt', 'Phòng khám nằm trong trung tâm thương mại, bạn không cần tìm biển hiệu ngoài đường.' ),
-	array( 'layers', 'Lên Tầng 5 bằng thang máy', 'Từ sảnh, đi thang máy lên Tầng 5. Nếu cần hỗ trợ, bạn gọi hotline, nhân viên sẽ ra đón.' ),
-	array( 'navigation', 'Gửi xe ngay tại trung tâm', 'Khu gửi xe của trung tâm thương mại dùng được cho cả xe máy và ô tô. Bạn hỏi nhân viên bảo vệ nếu chưa rõ lối vào.' ),
+	array( 'navigation', 'Mở chỉ đường', 'Bấm nút Chỉ đường ở trên để mở Google Maps từ vị trí của bạn.' ),
+	array( 'clock', 'Đến trong giờ làm việc', 'Giờ làm việc: ' . qd_clinic( 'hours' ) . '. Đặt lịch trước để được ưu tiên.' ),
+	array( 'phone', 'Gọi khi cần hỗ trợ', 'Nếu chưa tìm thấy phòng khám, bạn gọi hotline ' . qd_clinic( 'hotline' ) . ' để được hướng dẫn.' ),
 );
 
 get_header();
@@ -29,7 +29,7 @@ while ( have_posts() ) :
 		<div class="container">
 			<?php qd_breadcrumbs(); ?>
 			<h1 class="page-title">Liên hệ phòng khám</h1>
-			<p class="lead">Phòng khám ở Tầng 5 TTTM Đức Tài – Tâm Đạt, Quỳnh Lưu. Bạn có thể gọi, nhắn Zalo hoặc đặt lịch trước để được ưu tiên.</p>
+			<p class="lead">Địa chỉ: <?php echo esc_html( qd_clinic( 'address' ) ); ?>. Bạn có thể gọi, nhắn Zalo hoặc đặt lịch trước để được ưu tiên.</p>
 		</div>
 	</section>
 
@@ -45,7 +45,6 @@ while ( have_posts() ) :
 								<div>
 									<p class="contact__label">Địa chỉ</p>
 									<p class="contact__value"><?php echo esc_html( qd_clinic( 'address' ) ); ?></p>
-									<p class="contact__floor"><?php qd_the_icon( 'layers', array( 'size' => 16 ) ); ?>Phòng khám ở <strong>Tầng 5</strong></p>
 								</div>
 							</li>
 							<li>
@@ -90,8 +89,8 @@ while ( have_posts() ) :
 					<?php else : ?>
 						<div class="contact__map-empty">
 							<span class="icon-tile"><?php qd_the_icon( 'map-pin', array( 'size' => 24 ) ); ?></span>
-							<p class="contact__map-title">TTTM Đức Tài – Tâm Đạt</p>
-							<p>Tầng 5, Quỳnh Lưu, Nghệ An</p>
+							<p class="contact__map-title">Phòng khám <?php echo esc_html( qd_clinic( 'brand' ) ); ?></p>
+							<p><?php echo esc_html( qd_clinic( 'address' ) ); ?></p>
 							<?php echo qd_button( 'Mở Google Maps', $qd_map, array( 'variant' => 'outline', 'icon' => 'external-link', 'attrs' => array( 'target' => '_blank', 'rel' => 'noopener' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						</div>
 					<?php endif; ?>

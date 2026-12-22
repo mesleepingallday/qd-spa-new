@@ -1,7 +1,7 @@
 # Quang Đăng website: design plan (v0.1)
 
 **Phòng khám Da liễu Thẩm mỹ Quang Đăng** (logo: *Qbe+ Quang Đăng, Viện thẩm mỹ quốc tế*)
-Tầng 5, TTTM Đức Tài – Tâm Đạt, Quỳnh Lưu, Nghệ An.
+Khối 4, xã Quỳnh Lưu, tỉnh Nghệ An.
 
 Stack: a custom WordPress theme (`quangdang/`), classic PHP templates plus `theme.json`.
 Staff edit content in the normal block editor (Gutenberg). There is no page builder.

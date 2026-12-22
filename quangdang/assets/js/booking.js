@@ -115,7 +115,7 @@
 		if (isPage) {
 			if (!form.querySelector('input[name="service"]:checked')) errors.service = 'Bạn chọn một dịch vụ, hoặc chọn “Chưa biết – cần bác sĩ tư vấn” nhé.';
 			if (!form.querySelector('input[name="date"]:checked')) errors.date = 'Bạn chọn ngày muốn đến nhé.';
-			if (!form.querySelector('input[name="slot"]:checked')) errors.slot = 'Bạn chọn buổi sáng, chiều hoặc tối nhé.';
+			if (!form.querySelector('input[name="slot"]:checked')) errors.slot = 'Bạn chọn khung giờ muốn đến nhé.';
 		}
 		return errors;
 	}

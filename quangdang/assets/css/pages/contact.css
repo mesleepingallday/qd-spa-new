@@ -19,18 +19,6 @@
 .contact__value { font-weight: 600; font-size: 1.0625rem; line-height: 1.5; }
 .contact__value a { text-underline-offset: 3px; }
 
-.contact__floor {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	margin-top: 6px;
-	padding: 4px 12px;
-	border-radius: var(--r-pill);
-	background: var(--teal-tint);
-	color: var(--teal-hover);
-	font-size: 0.9375rem;
-}
-
 .contact__actions { margin-top: 4px; }
 
 .contact__map {

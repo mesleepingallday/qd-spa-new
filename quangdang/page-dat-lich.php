@@ -153,7 +153,7 @@ while ( have_posts() ) :
 										<?php endforeach; ?>
 									</div>
 
-									<p class="bk-label" id="bk-slot-label">Buổi bạn muốn đến</p>
+									<p class="bk-label" id="bk-slot-label">Khung giờ bạn muốn đến</p>
 									<p class="field__error" data-error-for="slot" role="alert"<?php echo $qd_err( 'slot' ) ? '' : ' hidden'; ?>><?php echo esc_html( $qd_err( 'slot' ) ); ?></p>
 									<div class="bk-slots" role="radiogroup" aria-labelledby="bk-slot-label">
 										<?php foreach ( $qd_slots as $qd_key => $qd_slot ) : ?>

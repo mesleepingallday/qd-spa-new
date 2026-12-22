@@ -32,13 +32,13 @@ function qd_schema_clinic() {
 		'telephone'    => preg_replace( '/[^0-9+]/', '', qd_clinic( 'hotline' ) ),
 		'address'      => array(
 			'@type'           => 'PostalAddress',
-			'streetAddress'   => 'Tầng 5, TTTM Đức Tài – Tâm Đạt',
-			'addressLocality' => 'Quỳnh Lưu',
+			'streetAddress'   => 'Khối 4',
+			'addressLocality' => 'Xã Quỳnh Lưu',
 			'addressRegion'   => 'Nghệ An',
 			'addressCountry'  => 'VN',
 		),
 		'medicalSpecialty' => 'Dermatology',
-		'openingHours'     => 'Mo-Su 08:00-20:00',
+		'openingHours'     => 'Mo-Su 18:00-21:00',
 		'sameAs'           => array_values( array_filter( array( qd_clinic( 'facebook' ), qd_clinic( 'zalo' ) ) ) ),
 	);
 	$license = qd_schema_license();

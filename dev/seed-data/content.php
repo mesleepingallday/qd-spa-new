@@ -95,7 +95,7 @@ return array(
 		'tam-nhin-su-menh'       => array( 'Tầm nhìn & Sứ mệnh', 'Điều chúng tôi cam kết với mỗi khách hàng.' ),
 		'doi-ngu-bac-si'         => array( 'Về đội ngũ chuyên gia bác sĩ', 'Bác sĩ da liễu trực tiếp thăm khám và điều trị.' ),
 		'cong-nghe-san-pham'     => array( 'Về Công nghệ & Sản phẩm', 'Thiết bị và dược mỹ phẩm chính hãng, có nguồn gốc rõ ràng.' ),
-		'co-so-vat-chat'         => array( 'Về Cơ sở vật chất', 'Không gian phòng khám tại Tầng 5, TTTM Đức Tài – Tâm Đạt, Quỳnh Lưu.' ),
+		'co-so-vat-chat'         => array( 'Về Cơ sở vật chất', 'Không gian phòng khám tại Khối 4, xã Quỳnh Lưu.' ),
 		'quy-trinh-chuan-y-khoa' => array( 'Về Quy trình chuẩn y khoa', 'Từ thăm khám, soi da đến điều trị và tái khám.' ),
 	),
 );
