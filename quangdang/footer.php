@@ -85,7 +85,7 @@ if ( ! $qd_service_links ) {
 
 	<div class="container">
 		<div class="site-footer__bottom">
-		<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( qd_clinic( 'name' ) ); ?>. Giấy phép hoạt động: <?php echo esc_html( qd_clinic( 'license' ) ); ?></p>
+		<p>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( qd_clinic( 'name' ) ); ?>.<?php if ( qd_license_number() ) : ?> <a href="<?php echo esc_url( qd_license_url() ); ?>">Giấy phép hoạt động số <?php echo esc_html( qd_license_number() ); ?></a><?php echo esc_html( qd_clinic( 'license_issuer' ) ? ' do ' . qd_clinic( 'license_issuer' ) . ' cấp.' : '' ); ?><?php endif; ?></p>
 		<p>Thông tin trên website chỉ mang tính tham khảo, không thay thế chẩn đoán của bác sĩ.</p>
 		</div>
 	</div>

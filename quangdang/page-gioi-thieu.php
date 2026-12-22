@@ -1,7 +1,7 @@
 <?php
 /**
  * About hub (/gioi-thieu/): short intro + photo, six cards to the subpages,
- * lead-doctor preview, booking strip.
+ * lead-doctor preview, operating licence, booking strip.
  *
  * @package QuangDang
  */
@@ -90,6 +90,8 @@ while ( have_posts() ) :
 			</div>
 		</section>
 	<?php endif; ?>
+
+	<?php get_template_part( 'template-parts/components/license' ); ?>
 
 	<section class="section" aria-label="Đặt lịch">
 		<div class="container">

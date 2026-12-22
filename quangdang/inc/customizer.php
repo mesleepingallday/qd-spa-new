@@ -29,7 +29,10 @@ function qd_clinic_fields() {
 		'map_url'       => array( 'Link Google Maps (nút Chỉ đường)', 'https://www.google.com/maps/search/?api=1&query=TTTM+%C4%90%E1%BB%A9c+T%C3%A0i+T%C3%A2m+%C4%90%E1%BA%A1t+Qu%E1%BB%B3nh+L%C6%B0u+Ngh%E1%BB%87+An', 'url' ),
 		'map_embed'     => array( 'Link nhúng bản đồ (src của iframe)', '', 'url' ),
 		'hours'         => array( 'Giờ làm việc', '8:00 – 20:00, tất cả các ngày', 'text' ),
-		'license'       => array( 'Số giấy phép hoạt động', '[cần điền]', 'text' ),
+		'license'       => array( 'Số giấy phép hoạt động', '01579/NA-GPHĐ', 'text' ),
+		'license_issuer' => array( 'Cơ quan cấp giấy phép', 'Sở Y tế Nghệ An', 'text' ),
+		'license_date'  => array( 'Ngày cấp giấy phép (dd/mm/yyyy)', '18/12/2026', 'text' ),
+		'license_name'  => array( 'Tên cơ sở ghi trên giấy phép', 'Phòng khám chuyên khoa Da liễu Quang Đăng trực thuộc Công ty TNHH Hai thành viên Đăng Nhi', 'text' ),
 		'announcement'  => array( 'Thông báo đầu trang (để trống để ẩn)', 'Phòng khám làm việc xuyên lễ – đặt lịch trước để được ưu tiên.', 'text' ),
 		'announce_url'  => array( 'Link của thông báo', '/dat-lich/', 'text' ),
 	);

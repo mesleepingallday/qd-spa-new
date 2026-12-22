@@ -1,0 +1,28 @@
+/* Operating licence (home + About hub) --------------------------------------- */
+.license { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
+
+.license__scan {
+	display: block;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: var(--r-card);
+	background: #fff;
+	color: var(--teal);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.license__scan img { display: block; width: 100%; height: auto; }
+.license__zoom { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; }
+.license__scan:hover .license__zoom { text-decoration: underline; }
+.license__lead { margin-top: 16px; }
+.license__facts { margin: 24px 0 0; border-top: 1px solid var(--line); }
+.license__facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.license__facts dt { color: var(--muted); font-size: 0.9375rem; }
+.license__facts dd { margin: 0; font-weight: 600; line-height: 1.5; }
+
+@media (min-width: 900px) {
+	.license { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+	.license--text { grid-template-columns: minmax(0, 760px); }
+}
