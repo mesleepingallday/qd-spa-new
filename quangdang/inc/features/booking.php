@@ -22,25 +22,28 @@ defined( 'ABSPATH' ) || exit;
  * @return array<string,array{label:string,range:string,start:string,end:string}>
  */
 function qd_booking_slots() {
-	return array(
-		'sang'  => array(
-			'label' => 'Sáng',
-			'range' => '8:00–11:30',
-			'start' => '08:00',
-			'end'   => '11:30',
-		),
-		'chieu' => array(
-			'label' => 'Chiều',
-			'range' => '13:30–17:00',
-			'start' => '13:30',
-			'end'   => '17:00',
-		),
-		'toi'   => array(
-			'label' => 'Tối',
-			'range' => '17:00–20:00',
-			'start' => '17:00',
-			'end'   => '20:00',
-		),
+	$slots = array();
+	foreach ( array( 18, 19, 20 ) as $h ) { // Licensed hours: 18:00–21:00, every day.
+		$slots[ 'h' . $h ] = array(
+			'label' => $h . ':00',
+			'range' => 'đến ' . ( $h + 1 ) . ':00',
+			'start' => $h . ':00',
+			'end'   => ( $h + 1 ) . ':00',
+		);
+	}
+	return $slots;
+}
+
+/**
+ * Slot key => label for the admin, including the retired day-part slots still stored on older bookings.
+ *
+ * @return array<string,string>
+ */
+function qd_booking_slot_labels() {
+	return wp_list_pluck( qd_booking_slots(), 'label' ) + array(
+		'sang'  => 'Sáng (lịch cũ)',
+		'chieu' => 'Chiều (lịch cũ)',
+		'toi'   => 'Tối (lịch cũ)',
 	);
 }
 
@@ -182,10 +185,10 @@ function qd_booking_submit( $in ) {
 
 	$slots = qd_booking_slots();
 	if ( '' !== $slot && ! isset( $slots[ $slot ] ) ) {
-		$errors['slot'] = 'Buổi hẹn chưa hợp lệ, bạn chọn lại giúp phòng khám nhé.';
+		$errors['slot'] = 'Khung giờ chưa hợp lệ, bạn chọn lại giúp phòng khám nhé.';
 	}
 	if ( '' !== $slot && '' !== $date && empty( $errors['date'] ) && empty( $errors['slot'] ) && current_datetime()->format( 'Y-m-d' ) === $date && qd_booking_slot_passed( $slot ) ) {
-		$errors['slot'] = 'Buổi này đã qua, bạn chọn buổi khác hoặc ngày khác nhé.';
+		$errors['slot'] = 'Khung giờ này đã qua, bạn chọn giờ khác hoặc ngày khác nhé.';
 	}
 
 	if ( mb_strlen( $note ) > 600 ) {
@@ -267,7 +270,7 @@ function qd_booking_notify( $id, $name, $service ) {
 		'Điện thoại: ' . qd_booking_format_phone( $meta( 'phone' ) ),
 		'Dịch vụ: ' . ( $service ? $service : 'Chưa rõ – cần bác sĩ tư vấn' ),
 		'Ngày hẹn: ' . ( $meta( 'date' ) ? wp_date( 'd/m/Y', strtotime( $meta( 'date' ) . ' 12:00:00' ) ) : 'Chưa chọn' ),
-		'Buổi: ' . ( $slot ? $slot['label'] . ' (' . $slot['range'] . ')' : 'Chưa chọn' ),
+		'Giờ: ' . ( $slot ? $slot['label'] . ' ' . $slot['range'] : 'Chưa chọn' ),
 		'Ghi chú: ' . ( $meta( 'note' ) ? $meta( 'note' ) : '—' ),
 		'Nguồn: ' . $meta( 'source' ),
 		'',
@@ -375,9 +378,9 @@ qd_meta_box(
 			'type'  => 'date',
 		),
 		'_qd_slot'    => array(
-			'label'   => 'Buổi',
+			'label'   => 'Khung giờ',
 			'type'    => 'select',
-			'options' => fn() => array( '' => '— Chưa chọn —' ) + wp_list_pluck( qd_booking_slots(), 'label' ),
+			'options' => fn() => array( '' => '— Chưa chọn —' ) + qd_booking_slot_labels(),
 		),
 		'_qd_note'    => array(
 			'label' => 'Ghi chú của khách',
@@ -396,7 +399,7 @@ add_filter(
 			'title'         => 'Khách hàng',
 			'qd_phone'      => 'SĐT',
 			'qd_service'    => 'Dịch vụ',
-			'qd_when'       => 'Ngày / Buổi',
+			'qd_when'       => 'Ngày / Giờ',
 			'qd_source'     => 'Nguồn',
 			'qd_status'     => 'Trạng thái',
 			'date'          => 'Gửi lúc',
@@ -430,11 +433,11 @@ add_action(
 				}
 				break;
 			case 'qd_when':
-				$slots = qd_booking_slots();
+				$slots = qd_booking_slot_labels();
 				$date  = $meta( 'date' );
-				$slot  = $slots[ $meta( 'slot' ) ] ?? null;
+				$slot  = $slots[ $meta( 'slot' ) ] ?? '';
 				if ( $date || $slot ) {
-					echo esc_html( ( $date ? wp_date( 'd/m/Y', strtotime( $date . ' 12:00:00' ) ) : '' ) . ( $slot ? ' · ' . $slot['label'] : '' ) );
+					echo esc_html( ( $date ? wp_date( 'd/m/Y', strtotime( $date . ' 12:00:00' ) ) : '' ) . ( $slot ? ' · ' . $slot : '' ) );
 				} else {
 					echo '—';
 				}

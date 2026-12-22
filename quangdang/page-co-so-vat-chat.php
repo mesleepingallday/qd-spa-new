@@ -148,7 +148,7 @@ while ( have_posts() ) :
 						<div><p class="visit__label">Hotline</p><p class="visit__value"><a href="<?php echo esc_attr( qd_tel_href() ); ?>"><?php echo esc_html( qd_clinic( 'hotline' ) ); ?></a></p></div>
 					</li>
 				</ul>
-				<p class="visit__tip"><?php qd_the_icon( 'info', array( 'size' => 18 ) ); ?><span>Phòng khám nằm ở tầng 5 của trung tâm thương mại. Đặt lịch trước để được ưu tiên và không phải chờ lâu.</span></p>
+				<p class="visit__tip"><?php qd_the_icon( 'info', array( 'size' => 18 ) ); ?><span>Phòng khám mở cửa buổi tối. Đặt lịch trước để được ưu tiên và không phải chờ lâu.</span></p>
 				<div class="btn-row">
 					<?php
 					echo qd_button( 'Chỉ đường bằng Google Maps', qd_clinic( 'map_url' ), array( 'variant' => 'outline', 'icon' => 'navigation', 'attrs' => array( 'target' => '_blank', 'rel' => 'noopener' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput

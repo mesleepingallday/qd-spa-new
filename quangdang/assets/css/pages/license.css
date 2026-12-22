@@ -1,0 +1,18 @@
+/* Operating licence (home + About hub): one headline, the scan, two facts. ----- */
+.license { display: grid; justify-items: center; text-align: center; padding-block: 24px; }
+.license .section-title { max-width: 14em; letter-spacing: -0.02em; line-height: 1.15; }
+
+.license__doc { display: block; width: 100%; max-width: 880px; margin-top: 40px; border-radius: var(--r-field); }
+.license__doc img { display: block; width: 100%; height: auto; border-radius: inherit; }
+
+.license__facts { display: grid; gap: 6px; margin: 28px 0 0; font-size: 1.0625rem; }
+.license__facts > div { display: flex; justify-content: center; gap: 6px; }
+.license__facts dt { color: var(--muted); }
+.license__facts dd { margin: 0; font-weight: 600; }
+
+@media (min-width: 900px) {
+	.license { padding-block: 40px; }
+	.license .section-title { font-size: 3.5rem; }
+	.license__doc { margin-top: 64px; }
+	.license__facts { margin-top: 40px; font-size: 1.1875rem; }
+}

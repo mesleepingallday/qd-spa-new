@@ -17,11 +17,16 @@ foreach ( array(
 	'feature',   // One service in depth: cover, introduction, first three services with price.
 	'doctor',    // Lead doctor (real photo).
 	'space',     // Where: the clinic itself (real photos only).
+	'license',   // Operating licence from the Department of Health (hidden without a number).
 	'process',   // The first visit in 5 ordered steps.
 	'results',   // Before/after posters, curved carousel (only consented cases; hidden when none).
 	'articles',  // Latest beauty handbook posts: one feature + rows.
 	'promos'     // Active promotions (hidden when none are running).
 ) as $qd_section ) {
+	if ( 'license' === $qd_section ) {
+		get_template_part( 'template-parts/components/license' );
+		continue;
+	}
 	get_template_part( 'template-parts/home/' . $qd_section );
 }
 ?>

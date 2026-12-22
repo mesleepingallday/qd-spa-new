@@ -1,7 +1,7 @@
 <?php
 /**
  * About hub (/gioi-thieu/): photo stage, a few real facts, how a visit works (ruler timeline),
- * the six subpages as a bento, the lead doctor, booking strip.
+ * the six subpages as a bento, the lead doctor, operating licence, booking strip.
  *
  * Job: "can I trust these people with my skin?"
  *
@@ -164,6 +164,8 @@ while ( have_posts() ) :
 			</div>
 		</section>
 	<?php endif; ?>
+
+	<?php get_template_part( 'template-parts/components/license' ); ?>
 
 	<section class="section section--flush-top" aria-label="Đặt lịch">
 		<div class="container">

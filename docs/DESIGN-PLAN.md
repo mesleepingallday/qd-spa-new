@@ -1,7 +1,7 @@
 # Quang Đăng website: design plan (v0.1)
 
 **Phòng khám Da liễu Thẩm mỹ Quang Đăng** (logo: *Qbe+ Quang Đăng, Viện thẩm mỹ quốc tế*)
-Tầng 5, TTTM Đức Tài – Tâm Đạt, Quỳnh Lưu, Nghệ An.
+Khối 4, xã Quỳnh Lưu, tỉnh Nghệ An.
 
 Stack: a custom WordPress theme (`quangdang/`), classic PHP templates plus `theme.json`.
 Staff edit content in the normal block editor (Gutenberg). There is no page builder.
@@ -101,6 +101,12 @@ The logo and teal brand are unchanged. Tokens live in `assets/css/main.css` (§1
 /dat-lich/                          Booking (the main buttons open SalonHero; see Customizer "Link đặt lịch chính")
 /lien-he/                           Contact, map, opening hours
 ```
+
+### Where the operating licence appears
+
+- **Scan + number + issuer** (`components/license.php`): home and `/gioi-thieu/#giay-phep` only. The second is the main page for the licence; every other mention links there.
+- **One line** (`components/license-line.php`): service detail, booking, contact, doctors, medical process: the pages where a visitor decides.
+- **Footer only:** everything else. Never highlight it on training pages: the licence covers examination and treatment, not courses.
 
 ### WordPress content model
 

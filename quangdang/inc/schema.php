@@ -32,13 +32,13 @@ function qd_schema_clinic() {
 		'telephone'    => preg_replace( '/[^0-9+]/', '', qd_clinic( 'hotline' ) ),
 		'address'      => array(
 			'@type'           => 'PostalAddress',
-			'streetAddress'   => 'Tầng 5, TTTM Đức Tài – Tâm Đạt',
-			'addressLocality' => 'Quỳnh Lưu',
+			'streetAddress'   => 'Khối 4',
+			'addressLocality' => 'Xã Quỳnh Lưu',
 			'addressRegion'   => 'Nghệ An',
 			'addressCountry'  => 'VN',
 		),
 		'medicalSpecialty' => 'Dermatology',
-		'openingHours'     => 'Mo-Su 08:00-20:00',
+		'openingHours'     => 'Mo-Su 18:00-21:00',
 		'areaServed'       => array_map(
 			fn( $place ) => array(
 				'@type' => 'AdministrativeArea',
@@ -64,6 +64,10 @@ function qd_schema_clinic() {
 	}
 	if ( qd_clinic( 'price_range' ) ) {
 		$node['priceRange'] = qd_clinic( 'price_range' );
+	}
+	$license = qd_schema_license();
+	if ( $license ) {
+		$node['hasCertification'] = $license;
 	}
 	$logo_id       = get_theme_mod( 'custom_logo' );
 	$node['logo']  = $logo_id

@@ -13,7 +13,7 @@ while ( have_posts() ) :
 
 	$qd_doctors = qd_about_doctors();
 	$qd_team    = qd_about_photo( 'about/doi-ngu', 'Đội ngũ bác sĩ và chuyên viên Phòng khám Quang Đăng', '16-9' );
-	$qd_license = trim( qd_clinic( 'license' ) );
+	$qd_license = qd_license_number();
 
 	get_template_part( 'template-parts/about/hero' );
 	?>
@@ -54,9 +54,7 @@ while ( have_posts() ) :
 						<li><?php qd_the_icon( 'circle-check', array( 'size' => 18 ) ); ?><span>Bác sĩ trực tiếp thăm khám và chỉ định liệu trình, không giao cho người chưa có chuyên môn.</span></li>
 						<li><?php qd_the_icon( 'circle-check', array( 'size' => 18 ) ); ?><span>Bạn được giải thích rõ phác đồ và chi phí trước khi đồng ý điều trị.</span></li>
 					</ul>
-					<?php if ( $qd_license ) : ?>
-						<p class="about-license"><?php qd_the_icon( 'badge-check', array( 'size' => 20 ) ); ?><span>Giấy phép hoạt động số: <strong><?php echo esc_html( $qd_license ); ?></strong></span></p>
-					<?php endif; ?>
+					<?php get_template_part( 'template-parts/components/license-line' ); ?>
 				</div>
 			</div>
 		</section>

@@ -20,7 +20,7 @@ while ( have_posts() ) :
 			array( '20xx (cần điền)', 'Những ngày đầu thành lập', 'Phòng khám mở cửa với đội ngũ nhỏ và một mong muốn rõ ràng: mang dịch vụ da liễu chuẩn y khoa đến gần người dân Quỳnh Lưu.' ),
 			array( '20xx (cần điền)', 'Mở rộng dịch vụ điều trị', 'Bổ sung các liệu trình điều trị mụn, nám, sẹo và chăm sóc da theo phác đồ riêng cho từng người.' ),
 			array( '20xx (cần điền)', 'Đầu tư thiết bị công nghệ cao', 'Trang bị máy laser và thiết bị chăm sóc da mới, có nguồn gốc rõ ràng, được bảo trì định kỳ.' ),
-			array( '20xx (cần điền)', 'Chuyển về cơ sở mới', 'Về không gian rộng hơn tại TTTM Đức Tài – Tâm Đạt, tách riêng khu thăm khám, điều trị và tư vấn.' ),
+			array( '20xx (cần điền)', 'Chuyển về cơ sở mới', 'Về không gian rộng hơn, tách riêng khu thăm khám, điều trị và tư vấn.' ),
 			array( '20xx (cần điền)', 'Mở các khóa đào tạo', 'Chia sẻ kiến thức và kỹ thuật chăm sóc da an toàn cho kỹ thuật viên và người mới vào nghề.' ),
 		);
 	}
