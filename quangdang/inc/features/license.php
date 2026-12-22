@@ -36,24 +36,6 @@ add_filter(
 	}
 );
 
-add_action(
-	'wp_enqueue_scripts',
-	function () {
-		if ( qd_license_number() && ( is_front_page() || is_page( 'gioi-thieu' ) ) ) {
-			wp_enqueue_script(
-				'qd-license',
-				QD_URI . '/assets/js/license.js',
-				array(),
-				qd_asset_ver( 'assets/js/license.js' ),
-				array(
-					'strategy'  => 'defer',
-					'in_footer' => true,
-				)
-			);
-		}
-	}
-);
-
 /**
  * Schema.org Certification for the clinic node, or null without a number.
  */

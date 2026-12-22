@@ -32,7 +32,6 @@ function qd_clinic_fields() {
 		'license'       => array( 'Số giấy phép hoạt động', '01579/NA-GPHĐ', 'text' ),
 		'license_issuer' => array( 'Cơ quan cấp giấy phép', 'Sở Y tế Nghệ An', 'text' ),
 		'license_date'  => array( 'Ngày cấp giấy phép (dd/mm/yyyy)', '18/12/2026', 'text' ),
-		'license_name'  => array( 'Tên cơ sở ghi trên giấy phép', 'Phòng khám chuyên khoa Da liễu Quang Đăng trực thuộc Công ty TNHH Hai thành viên Đăng Nhi', 'text' ),
 		'announcement'  => array( 'Thông báo đầu trang (để trống để ẩn)', 'Phòng khám làm việc xuyên lễ – đặt lịch trước để được ưu tiên.', 'text' ),
 		'announce_url'  => array( 'Link của thông báo', '/dat-lich/', 'text' ),
 	);

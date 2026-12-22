@@ -1,55 +1,18 @@
-/* Operating licence (home + About hub) ---------------------------------------
-   The certificate is the only loud colour here; everything around it stays quiet. */
-.license__head { max-width: 780px; margin-bottom: 28px; }
-.license__head .lead { margin-top: 14px; }
-.license { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+/* Operating licence (home + About hub): one headline, the scan, two facts. ----- */
+.license { display: grid; justify-items: center; text-align: center; padding-block: 24px; }
+.license .section-title { max-width: 14em; letter-spacing: -0.02em; line-height: 1.15; }
 
-/* The scan, square-cornered on a white mat like the framed original */
-.license__doc { margin: 0; padding: 12px 12px 0; border: 1px solid var(--line); border-radius: var(--r-field); background: #fff; }
-.license__view { overflow: hidden; }
-.license__sheet { position: relative; transform-origin: 0 0; transition: transform 0.55s var(--ease); }
-.license__sheet img { display: block; width: 100%; height: auto; }
-.license__spot { position: absolute; box-shadow: 0 0 0 200vmax var(--teal-deep); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-.is-zoomed .license__spot { opacity: 0.5; }
+.license__doc { display: block; width: 100%; max-width: 880px; margin-top: 40px; border-radius: var(--r-field); }
+.license__doc img { display: block; width: 100%; height: auto; border-radius: inherit; }
 
-.license__bar { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 20px; }
-
-.license__bar a,
-.license__bar button {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	min-height: 48px;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--teal);
-	font: inherit;
-	font-size: 0.9375rem;
-	font-weight: 600;
-	text-decoration: none;
-	cursor: pointer;
-}
-
-.license__bar [hidden], .license__find[hidden] { display: none; }
-.license__bar a:hover, .license__bar button:hover { text-decoration: underline; }
-
-/* The facts, each one a way into the scan */
-.license__facts { display: grid; margin: 0; border-top: 1px solid var(--line); }
-.license__row { position: relative; display: grid; align-content: center; gap: 2px; padding: 14px 60px 14px 0; border-bottom: 1px solid var(--line); transition: background-color 0.2s, box-shadow 0.2s; }
-.license__row dt { color: var(--muted); font-size: 0.9375rem; }
-.license__row dd { margin: 0; font-weight: 600; line-height: 1.45; }
-.license__row--number dd { font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem); font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
-
-.license__find { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; padding: 0 14px; border: 0; border-radius: var(--r-field); background: none; color: var(--teal); cursor: pointer; }
-.license__row:has(.license__find:not([hidden])):hover,
-.license__row.is-active { background: var(--teal-tint); box-shadow: -14px 0 0 var(--teal-tint); }
-.license__row.is-active dt { color: var(--ink); }
+.license__facts { display: grid; gap: 6px; margin: 28px 0 0; font-size: 1.0625rem; }
+.license__facts > div { display: flex; justify-content: center; gap: 6px; }
+.license__facts dt { color: var(--muted); }
+.license__facts dd { margin: 0; font-weight: 600; }
 
 @media (min-width: 900px) {
-	.license__head { margin-bottom: 40px; }
-	.license { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; }
-	.license--text { grid-template-columns: minmax(0, 760px); }
-	.license__doc { padding: 20px 20px 0; }
-	.license__bar a, .license__bar button { min-height: 56px; }
+	.license { padding-block: 40px; }
+	.license .section-title { font-size: 3.5rem; }
+	.license__doc { margin-top: 64px; }
+	.license__facts { margin-top: 40px; font-size: 1.1875rem; }
 }
