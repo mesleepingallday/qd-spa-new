@@ -102,6 +102,12 @@ The logo and teal brand are unchanged. Tokens live in `assets/css/main.css` (§1
 /lien-he/                           Contact, map, opening hours
 ```
 
+### Where the operating licence appears
+
+- **Scan + number + issuer** (`components/license.php`): home and `/gioi-thieu/#giay-phep` only. The second is the main page for the licence; every other mention links there.
+- **One line** (`components/license-line.php`): service detail, booking, contact, doctors, medical process: the pages where a visitor decides.
+- **Footer only:** everything else. Never highlight it on training pages: the licence covers examination and treatment, not courses.
+
 ### WordPress content model
 
 | Content | WP type | Why |

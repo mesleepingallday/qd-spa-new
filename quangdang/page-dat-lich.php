@@ -203,6 +203,7 @@ while ( have_posts() ) :
 								<li><?php qd_the_icon( 'map-pin', array( 'size' => 18 ) ); ?><span><?php echo esc_html( qd_clinic( 'address' ) ); ?></span></li>
 								<li><?php qd_the_icon( 'clock', array( 'size' => 18 ) ); ?><span><?php echo esc_html( qd_clinic( 'hours' ) ); ?></span></li>
 							</ul>
+							<?php get_template_part( 'template-parts/components/license-line' ); ?>
 							<button class="btn btn--primary btn--lg btn--block" type="submit"><?php qd_the_icon( 'calendar-check', array( 'size' => 20 ) ); ?><span>Gửi yêu cầu đặt lịch</span></button>
 							<div class="booking-form__status" role="status" aria-live="polite"></div>
 							<p class="bk-summary__note">Thông tin chỉ dùng để liên hệ đặt lịch. Hoặc gọi <a href="<?php echo esc_attr( qd_tel_href() ); ?>"><?php echo esc_html( qd_clinic( 'hotline' ) ); ?></a>.</p>

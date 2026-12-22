@@ -145,6 +145,7 @@ while ( have_posts() ) :
 					</section>
 				<?php endforeach; ?>
 			</div>
+			<?php get_template_part( 'template-parts/components/license-line' ); ?>
 		</div>
 	</section>
 

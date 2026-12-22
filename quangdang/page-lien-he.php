@@ -74,6 +74,7 @@ while ( have_posts() ) :
 								</div>
 							</li>
 						</ul>
+						<?php get_template_part( 'template-parts/components/license-line' ); ?>
 						<div class="btn-row contact__actions">
 							<?php
 							echo qd_button( 'Chỉ đường', $qd_map, array( 'variant' => 'outline', 'icon' => 'navigation', 'attrs' => array( 'target' => '_blank', 'rel' => 'noopener' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput

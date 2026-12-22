@@ -700,6 +700,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 	.doctor-card .link-more { grid-column: auto; }
 }
 
+/* Operating licence, one line (components/license-line.php) */
+.license-line { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; color: var(--muted); font-size: 0.875rem; line-height: 1.45; text-decoration: none; text-wrap: pretty; }
+.license-line strong { white-space: nowrap; font-weight: 600; color: var(--ink); }
+.license-line .icon { flex-shrink: 0; color: var(--teal); }
+.license-line:hover { color: var(--teal-hover); text-decoration: underline; text-underline-offset: 3px; }
+.bk-summary .license-line, .contact .license-line { margin-top: 0; }
+
 /* Help card (quiz entry point) */
 .help-card {
 	display: flex;

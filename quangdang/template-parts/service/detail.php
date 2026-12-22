@@ -249,6 +249,7 @@ $qd_fact_items = array_filter(
 					<a class="link-more" href="<?php echo esc_url( home_url( '/gioi-thieu/doi-ngu-bac-si/' ) ); ?>">Xem hồ sơ<?php qd_the_icon( 'arrow-right', array( 'size' => 16 ) ); ?></a>
 				</aside>
 			<?php endif; ?>
+			<?php get_template_part( 'template-parts/components/license-line' ); ?>
 		</div>
 
 		<aside class="with-aside__aside booking-card" aria-label="Đặt lịch">
